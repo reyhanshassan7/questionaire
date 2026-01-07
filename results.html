@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Results Interpretation</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 40px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .score-banner { background: #3498db; color: white; padding: 20px; text-align: center; border-radius: 8px; margin-bottom: 20px; }
+        .score-val { font-size: 48px; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; border: 1px solid #ddd; text-align: left; }
+        th { background: #f8f9fa; }
+        .active-row { background: #d4edda; border: 2px solid #28a745; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="score-banner">
+            <div>Your Total Score</div>
+            <div class="score-val" id="finalScore">0</div>
+        </div>
+
+        <h3>Interpreting Total Scores (Out of 40)</h3>
+        <table>
+            <thead>
+                <tr><th>Score</th><th>Interpretation</th></tr>
+            </thead>
+            <tbody>
+                <tr id="r1"><td>0–7</td><td>Low risk / minimal indications of AUD</td></tr>
+                <tr id="r2"><td>8–15</td><td>Hazardous alcohol use (may benefit from brief intervention)</td></tr>
+                <tr id="r3"><td>16–23</td><td>Harmful use / moderate AUD risk</td></tr>
+                <tr id="r4"><td>24–31</td><td>Probable Alcohol Use Disorder (moderate)</td></tr>
+                <tr id="r5"><td>32–40</td><td>Probable Alcohol Use Disorder (severe)</td></tr>
+            </tbody>
+        </table>
+        <br>
+        <a href="/">Log Out / Restart</a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const score = parseInt(params.get('score')) || 0;
+        document.getElementById('finalScore').innerText = score;
+
+        if (score <= 7) document.getElementById('r1').className = 'active-row';
+        else if (score <= 15) document.getElementById('r2').className = 'active-row';
+        else if (score <= 23) document.getElementById('r3').className = 'active-row';
+        else if (score <= 31) document.getElementById('r4').className = 'active-row';
+        else document.getElementById('r5').className = 'active-row';
+    </script>
+</body>
+</html>
